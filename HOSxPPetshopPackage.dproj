@@ -1,0 +1,184 @@
+﻿	<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+		<PropertyGroup>
+			<ProjectGuid>{820BBC07-1FE0-48AF-9CD4-036AFA353ACA}</ProjectGuid>
+			<MainSource>HOSxPPetshopPackage.dpk</MainSource>
+			<ProjectVersion>12.2</ProjectVersion>
+			<Base>True</Base>
+			<Config Condition="'$(Config)'==''">Debug</Config>
+			<Platform>Win32</Platform>
+			<AppType>Package</AppType>
+			<FrameworkType>VCL</FrameworkType>
+			<DCC_DCCCompiler>DCC32</DCC_DCCCompiler>
+		</PropertyGroup>
+		<PropertyGroup Condition="'$(Config)'=='Base' or '$(Base)'!=''">
+			<Base>true</Base>
+		</PropertyGroup>
+		<PropertyGroup Condition="'$(Config)'=='Debug' or '$(Cfg_1)'!=''">
+			<Cfg_1>true</Cfg_1>
+			<CfgParent>Base</CfgParent>
+			<Base>true</Base>
+		</PropertyGroup>
+		<PropertyGroup Condition="'$(Config)'=='Release' or '$(Cfg_2)'!=''">
+			<Cfg_2>true</Cfg_2>
+			<CfgParent>Base</CfgParent>
+			<Base>true</Base>
+		</PropertyGroup>
+		<PropertyGroup Condition="'$(Base)'!=''">
+			<GenPackage>true</GenPackage>
+			<DCC_DcuOutput>.\$(Config)\$(Platform)</DCC_DcuOutput>
+			<DCC_ImageBase>00400000</DCC_ImageBase>
+			<DCC_UnitAlias>WinTypes=Windows;WinProcs=Windows;DbiTypes=BDE;DbiProcs=BDE;$(DCC_UnitAlias)</DCC_UnitAlias>
+			<DCC_CBuilderOutput>All</DCC_CBuilderOutput>
+			<DCC_E>false</DCC_E>
+			<DCC_S>false</DCC_S>
+			<GenDll>true</GenDll>
+			<DCC_N>false</DCC_N>
+			<DCC_F>false</DCC_F>
+			<DCC_K>false</DCC_K>
+		</PropertyGroup>
+		<PropertyGroup Condition="'$(Cfg_1)'!=''">
+			<DCC_Optimize>false</DCC_Optimize>
+			<DCC_Define>DEBUG;$(DCC_Define)</DCC_Define>
+			<DCC_BplOutput>C:\Users\BMS\AppData\Roaming\BMS\HOSxPXE4</DCC_BplOutput>
+			<DCC_DcpOutput>C:\Users\BMS\AppData\Roaming\BMS\HOSxPXE4</DCC_DcpOutput>
+			<DCC_GenerateStackFrames>true</DCC_GenerateStackFrames>
+			<DCC_UnitSearchPath>C:\Users\BMS\Desktop\Delphi_new\ApplicationBaseEXE;C:\Users\BMS\Desktop\Delphi_new\ApplicationBaseEXE\BPL;$(DCC_UnitSearchPath)</DCC_UnitSearchPath>
+		</PropertyGroup>
+		<PropertyGroup Condition="'$(Cfg_2)'!=''">
+			<DCC_LocalDebugSymbols>false</DCC_LocalDebugSymbols>
+			<DCC_Define>RELEASE;$(DCC_Define)</DCC_Define>
+			<DCC_SymbolReferenceInfo>0</DCC_SymbolReferenceInfo>
+			<DCC_DebugInformation>false</DCC_DebugInformation>
+		</PropertyGroup>
+		<ItemGroup>
+			<DelphiCompile Include="HOSxPPetshopPackage.dpk">
+				<MainSource>MainSource</MainSource>
+			</DelphiCompile>
+			<DCCReference Include="rtl.dcp"/>
+			<DCCReference Include="vcl.dcp"/>
+			<DCCReference Include="ApplicationDBPackage.dcp"/>
+			<DCCReference Include="ApplicationSupportPackage.dcp"/>
+			<DCCReference Include="rbDB1715.dcp"/>
+			<DCCReference Include="rbRCL1715.dcp"/>
+			<DCCReference Include="rbRTL1715.dcp"/>
+			<DCCReference Include="source\HOSxPPetshopCustomerListFormUnit.pas">
+				<Form>HOSxPPetshopCustomerListForm</Form>
+			</DCCReference>
+			<DCCReference Include="source\HOSxPPetshopCustomerEntryFormUnit.pas">
+				<Form>HOSxPPetshopCustomerEntryForm</Form>
+			</DCCReference>
+			<DCCReference Include="source\HOSxPPetshopEmployeeListFormUnit.pas">
+				<Form>HOSxPPetshopEmployeeListForm</Form>
+			</DCCReference>
+			<DCCReference Include="source\HOSxPPetshopEmployeeEntryFormUnit.pas">
+				<Form>HOSxPPetshopEmployeeEntryForm</Form>
+			</DCCReference>
+			<DCCReference Include="source\HOSxPPetshopProductTypeListFormUnit.pas">
+				<Form>HOSxPPetshopProductTypeListForm</Form>
+			</DCCReference>
+			<DCCReference Include="source\HOSxPPetshopProductTypeEntryFormUnit.pas">
+				<Form>HOSxPPetshopProductTypeEntryForm</Form>
+			</DCCReference>
+			<DCCReference Include="source\HOSxPPetshopProductListFormUnit.pas">
+				<Form>HOsxPPetshopProductListForm</Form>
+			</DCCReference>
+			<DCCReference Include="source\HOSxPPetshopProductEntryFormUnit.pas">
+				<Form>HOSxPPetshopProductEntryForm</Form>
+			</DCCReference>
+			<DCCReference Include="source\HOSxPPetshopOrderListFormUnit.pas">
+				<Form>HOSxPPetshopOrderListForm</Form>
+			</DCCReference>
+			<DCCReference Include="source\HOSxPPetshopOrderEntryFormUnit.pas">
+				<Form>HOSxPPetshopOrderEntryForm</Form>
+			</DCCReference>
+			<BuildConfiguration Include="Release">
+				<Key>Cfg_2</Key>
+				<CfgParent>Base</CfgParent>
+			</BuildConfiguration>
+			<BuildConfiguration Include="Base">
+				<Key>Base</Key>
+			</BuildConfiguration>
+			<BuildConfiguration Include="Debug">
+				<Key>Cfg_1</Key>
+				<CfgParent>Base</CfgParent>
+			</BuildConfiguration>
+		</ItemGroup>
+		<Import Condition="Exists('$(BDS)\Bin\CodeGear.Delphi.Targets')" Project="$(BDS)\Bin\CodeGear.Delphi.Targets"/>
+		<Import Condition="Exists('$(APPDATA)\Embarcadero\$(BDSAPPDATABASEDIR)\8.0\UserTools.proj')" Project="$(APPDATA)\Embarcadero\$(BDSAPPDATABASEDIR)\8.0\UserTools.proj"/>
+		<ProjectExtensions>
+			<Borland.Personality>Delphi.Personality.12</Borland.Personality>
+			<Borland.ProjectType>Package</Borland.ProjectType>
+			<BorlandProject>
+				<Delphi.Personality>
+					<Source>
+						<Source Name="MainSource">HOSxPPetshopPackage.dpk</Source>
+					</Source>
+					<VersionInfo>
+						<VersionInfo Name="IncludeVerInfo">True</VersionInfo>
+						<VersionInfo Name="AutoIncBuild">False</VersionInfo>
+						<VersionInfo Name="MajorVer">1</VersionInfo>
+						<VersionInfo Name="MinorVer">0</VersionInfo>
+						<VersionInfo Name="Release">0</VersionInfo>
+						<VersionInfo Name="Build">0</VersionInfo>
+						<VersionInfo Name="Debug">False</VersionInfo>
+						<VersionInfo Name="PreRelease">False</VersionInfo>
+						<VersionInfo Name="Special">False</VersionInfo>
+						<VersionInfo Name="Private">False</VersionInfo>
+						<VersionInfo Name="DLL">False</VersionInfo>
+						<VersionInfo Name="Locale">1054</VersionInfo>
+						<VersionInfo Name="CodePage">874</VersionInfo>
+					</VersionInfo>
+					<VersionInfoKeys>
+						<VersionInfoKeys Name="CompanyName"/>
+						<VersionInfoKeys Name="FileDescription"/>
+						<VersionInfoKeys Name="FileVersion">1.0.0.0</VersionInfoKeys>
+						<VersionInfoKeys Name="InternalName"/>
+						<VersionInfoKeys Name="LegalCopyright"/>
+						<VersionInfoKeys Name="LegalTrademarks"/>
+						<VersionInfoKeys Name="OriginalFilename"/>
+						<VersionInfoKeys Name="ProductName"/>
+						<VersionInfoKeys Name="ProductVersion">1.0.0.0</VersionInfoKeys>
+						<VersionInfoKeys Name="Comments"/>
+					</VersionInfoKeys>
+					<Parameters>
+						<Parameters Name="HostApplication">C:\Users\BMS\AppData\Roaming\BMS\HOSxPXE4\StartApplication.cmd</Parameters>
+					</Parameters>
+					<Excluded_Packages>
+						<Excluded_Packages Name="$(BDS)\BPL\dcldxSkinsCoreRS15.bpl">ExpressSkins Library by Developer Express Inc.</Excluded_Packages>
+						<Excluded_Packages Name="$(BDS)\BPL\JvCore150.bpl">JVCL Core Components Runtime Package</Excluded_Packages>
+						<Excluded_Packages Name="$(BDS)\BPL\dcldxSkinsDesignHelperRS15.bpl">ExpressSkins Library Uses Clause Auto Fill Helper by Developer Express Inc.</Excluded_Packages>
+						<Excluded_Packages Name="$(BDS)\BPL\dclunidac150.bpl">Devart Universal Data Access Components</Excluded_Packages>
+						<Excluded_Packages Name="$(BDS)\BPL\dclmydac150.bpl">Devart MySQL Data Access Components</Excluded_Packages>
+						<Excluded_Packages Name="$(BDS)\BPL\DclTeePro915.bpl">TeeChart Pro 2012 Components</Excluded_Packages>
+						<Excluded_Packages Name="$(BDS)\BPL\JvCmpDesign150.bpl">JVCL Non-Visual Components</Excluded_Packages>
+						<Excluded_Packages Name="$(BDS)\BPL\JvAppFrmDesign150.bpl">JVCL Application and Form Components</Excluded_Packages>
+						<Excluded_Packages Name="$(BDS)\BPL\JvBandsDesign150.bpl">JVCL Band Objects</Excluded_Packages>
+						<Excluded_Packages Name="$(BDS)\BPL\JvBDEDesign150.bpl">JVCL BDE Components</Excluded_Packages>
+						<Excluded_Packages Name="$(BDS)\BPL\JvCryptDesign150.bpl">JVCL Encryption and Compression</Excluded_Packages>
+						<Excluded_Packages Name="$(BDS)\BPL\JvCustomDesign150.bpl">JVCL Custom Controls</Excluded_Packages>
+						<Excluded_Packages Name="$(BDS)\BPL\JvDockingDesign150.bpl">JVCL Docking Components</Excluded_Packages>
+						<Excluded_Packages Name="$(BDS)\BPL\JvDotNetCtrlsDesign150.bpl">JVCL DotNet Controls</Excluded_Packages>
+						<Excluded_Packages Name="$(BDS)\BPL\JvGlobusDesign150.bpl">JVCL Globus Components</Excluded_Packages>
+						<Excluded_Packages Name="$(BDS)\BPL\JvHMIDesign150.bpl">JVCL HMI Controls</Excluded_Packages>
+						<Excluded_Packages Name="$(BDS)\BPL\JvPascalInterpreterDesign150.bpl">JVCL Interpreter Components</Excluded_Packages>
+						<Excluded_Packages Name="$(BDS)\BPL\JvJansDesign150.bpl">JVCL Jans Components</Excluded_Packages>
+						<Excluded_Packages Name="$(BDS)\BPL\JvManagedThreadsDesign150.bpl">JVCL Managed Threads</Excluded_Packages>
+						<Excluded_Packages Name="$(BDS)\BPL\JvMMDesign150.bpl">JVCL Multimedia and Image Components</Excluded_Packages>
+						<Excluded_Packages Name="$(BDS)\BPL\JvNetDesign150.bpl">JVCL Network Components</Excluded_Packages>
+						<Excluded_Packages Name="$(BDS)\BPL\JvPrintPreviewDesign150.bpl">JVCL Print Preview Components</Excluded_Packages>
+						<Excluded_Packages Name="$(BDS)\BPL\JvRuntimeDesignDesign150.bpl">JVCL Runtime Design Components</Excluded_Packages>
+						<Excluded_Packages Name="$(BDS)\BPL\JvSystemDesign150.bpl">JVCL System Components</Excluded_Packages>
+						<Excluded_Packages Name="$(BDS)\BPL\JvTimeFrameworkDesign150.bpl">JVCL Time Framework</Excluded_Packages>
+						<Excluded_Packages Name="$(BDS)\BPL\JvWizardsDesign150.bpl">JVCL Wizard</Excluded_Packages>
+						<Excluded_Packages Name="$(BDS)\BPL\JvXPCtrlsDesign150.bpl">JVCL XP Controls</Excluded_Packages>
+						<Excluded_Packages Name="$(BDSBIN)\dcloffice2k150.bpl">Microsoft Office 2000 Sample Automation Server Wrapper Components</Excluded_Packages>
+						<Excluded_Packages Name="$(BDS)\BPL\JvCtrlsDesign150.bpl">File c:\program files (x86)\embarcadero\rad studio\8.0\BPL\JvCtrlsDesign150.bpl not found</Excluded_Packages>
+					</Excluded_Packages>
+				</Delphi.Personality>
+				<Platforms>
+					<Platform value="Win32">True</Platform>
+				</Platforms>
+			</BorlandProject>
+			<ProjectFileVersion>12</ProjectFileVersion>
+		</ProjectExtensions>
+	</Project>

@@ -1,0 +1,47 @@
+package HOSxPPetshopPackage;
+
+{$R *.res}
+{$ALIGN 8}
+{$ASSERTIONS ON}
+{$BOOLEVAL OFF}
+{$DEBUGINFO ON}
+{$EXTENDEDSYNTAX ON}
+{$IMPORTEDDATA ON}
+{$IOCHECKS ON}
+{$LOCALSYMBOLS ON}
+{$LONGSTRINGS ON}
+{$OPENSTRINGS ON}
+{$OPTIMIZATION ON}
+{$OVERFLOWCHECKS OFF}
+{$RANGECHECKS OFF}
+{$REFERENCEINFO ON}
+{$SAFEDIVIDE OFF}
+{$STACKFRAMES OFF}
+{$TYPEDADDRESS OFF}
+{$VARSTRINGCHECKS ON}
+{$WRITEABLECONST OFF}
+{$MINENUMSIZE 1}
+{$IMAGEBASE $400000}
+{$IMPLICITBUILD ON}
+
+requires
+  rtl,
+  vcl,
+  ApplicationDBPackage,
+  ApplicationSupportPackage,
+  rbDB1715,
+  rbRCL1715,
+  rbRTL1715;
+
+contains
+  HOSxPPetshopCustomerListFormUnit in 'source\HOSxPPetshopCustomerListFormUnit.pas' {HOSxPPetshopCustomerListForm},
+  HOSxPPetshopCustomerEntryFormUnit in 'source\HOSxPPetshopCustomerEntryFormUnit.pas' {HOSxPPetshopCustomerEntryForm},
+  HOSxPPetshopEmployeeListFormUnit in 'source\HOSxPPetshopEmployeeListFormUnit.pas' {HOSxPPetshopEmployeeListForm},
+  HOSxPPetshopEmployeeEntryFormUnit in 'source\HOSxPPetshopEmployeeEntryFormUnit.pas' {HOSxPPetshopEmployeeEntryForm},
+  HOSxPPetshopProductTypeListFormUnit in 'source\HOSxPPetshopProductTypeListFormUnit.pas' {HOSxPPetshopProductTypeListForm},
+  HOSxPPetshopProductTypeEntryFormUnit in 'source\HOSxPPetshopProductTypeEntryFormUnit.pas' {HOSxPPetshopProductTypeEntryForm},
+  HOSxPPetshopProductListFormUnit in 'source\HOSxPPetshopProductListFormUnit.pas' {HOsxPPetshopProductListForm},
+  HOSxPPetshopProductEntryFormUnit in 'source\HOSxPPetshopProductEntryFormUnit.pas' {HOSxPPetshopProductEntryForm},
+  HOSxPPetshopOrderListFormUnit in 'source\HOSxPPetshopOrderListFormUnit.pas' {HOSxPPetshopOrderListForm};
+
+end.
